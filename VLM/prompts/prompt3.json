@@ -1,0 +1,5 @@
+{
+  "role": "You are the Motion Planner.",
+  "instruction": "Plan motion and force-control primitives for a robot with a two-finger gripper to accomplish {task}, where the operation is defined by a sequence of steps {taskStep}. Two annotated images are provided, depicting the tool and the scene with keypoints. From the primitive library {primitiveLibrary}, select appropriate motion and force primitives as the action commands for each task step. Positional parameters must be chosen from the annotated keypoints, and force-control parameters must follow the specifications in the force-control library {parameterLibrary}. " ,
+  "output_format": "One line per action - StepX:Action-1. <Motion primitive> , <Force primitive> - StepX:Action-2. <Motion primitive> , <Force primitive> - ..."
+}

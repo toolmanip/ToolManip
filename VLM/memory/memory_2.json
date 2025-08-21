@@ -1,0 +1,19 @@
+[
+  {
+    "agent_idx": 2,
+    "task_id": "be696c8f",
+    "prompt": "The robot needs to finish task Putty removal, the task steps involve:{'step1': 'Grasp the handle of scraper', 'step2': 'Align the scraper with the putty', 'step3': 'Scrape off the putty with constant force', 'step4': 'Lift the scraper'}. Given images showing selected tool Scraper and target object Putty with annotated interaction keypoints and direction vectors, choose appropriate keypoints and vectors as the spatial positions to conduct task:\n\n1) On the TOOL image (Image 1), choose:\n   - Keypoint H: grasping point for robot gripper.\n   - Keypoint F: Functional point located at the extreme edge of the tool's working surface that will directly engage with the target object to perform the task(e.g., blade edge, screwdriver tip, hammer face).\n    - Vector t: The operational direction vector at Keypoint F pointing outward, representing the intended force application direction of the tool during task execution. \n2) On the target object image (Image 2), choose:\n   - Keypoint O: The start contact point on the target object where Keypoint F will be aligned to initiate the task.\n   - Keypoint Q: The end point on the target object defining where the tool's operation will stop.\n   - Vector o: The operational direction vector at Keypoint O, representing the intended motion or force direction along the target surface during the task. Only output results choose the dots and vectors annotated in the images. \nOutput format:  Keypoint H: ;Keypoint F: ;  Vector t: ; Keypoint O: ; Keypoint Q: ; Vector o: ;",
+    "prompt_vars": {
+      "task": "Putty removal",
+      "task_step": {
+        "step1": "Grasp the handle of scraper",
+        "step2": "Align the scraper with the putty",
+        "step3": "Scrape off the putty with constant force",
+        "step4": "Lift the scraper"
+      },
+      "tool": "Scraper",
+      "object": "Putty"
+    },
+    "output": "Keypoint H: 4; Keypoint F: 1;  Vector t: τ1; Keypoint O: 4; Keypoint Q: 13; Vector o: τ4;"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "steps": {
+    "step1_task_understanding": {
+      "role": "",
+      "instruction": "Identify the target object of Task: {task} based on the task image. ",
+      "output_format": "ObjectName, Position, Color"
+    },
+    "step2_tool_identification": {
+      "role": "",
+      "instruction": "List all visible tools on the tool board from the image.",
+      "output_format": "Name"
+    },
+    "step3_tool_selection": {
+      "role": "",
+      "instruction": "Given the task: {task} and the following tool list:\n{tool_list}\nSelect the best tool for putty scraping.",
+      "output_format": "ToolName, Position, Color"
+    },
+    "step4_task_planning": {
+      "role": "",
+      "instruction": "Given the task: {task} and chosen tool: {tool}, describe task steps and success criterions for a robot with a two-finger gripper.Following three steps: Grasp tool, align tool with object, operating, finishing",
+      "output_format": "Step1: <subject, action, object, success_criterion>; Step2: ...; Step3: ..."
+    }
+  }
+}

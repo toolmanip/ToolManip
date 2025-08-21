@@ -1,0 +1,16 @@
+[
+  {
+    "agent_idx": 4,
+    "task_id": "b4c3db92",
+    "prompt": "The robot is conducting task: Putty removal, current step: Lift the scraper, success criteria: Putty is removed completely, the provided image shows the current state. The position and force/torque error of current state is: Pos error= /, force error=/ , torque error=/. Executed primitive: Linear(Q, z+5), Off. Based on this information, decide the execution status: (1) Success: State satisfies success criterion, proceed to the next step. (2) Improvable: Pose/force deviation within correctable range, incrementally adjust primitive parameters. (3) Failed: Unrecoverable error (e.g., tool drop, major misalignment), replan primitives for current and previous steps.The required output format is: <State Result>, <Corrections>",
+    "prompt_vars": {
+      "task": "Putty removal",
+      "step": "Lift the scraper",
+      "success_criteria": "Putty is removed completely",
+      "Pos_Error": "/",
+      "Force_Error": "/",
+      "Torque_Error": "/"
+    },
+    "output": "Success"
+  }
+]

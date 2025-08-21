@@ -1,0 +1,27 @@
+{
+    "task": "Putty Removal",
+    "tool": {
+        "name": "Scraper",
+        "color": "Silver blade with black and blue handle",
+        "position": "Right side of the tool board"
+    },
+    "object": {
+        "name": "Putty",
+        "color": "White",
+        "position": "Center of image"
+    },
+    "task_steps": {
+        "step1": "Grasp the handle of scraper",
+        "step2": "Align the scraper with the putty",
+        "step3": "Scrape off the putty with constant force",
+        "step4": "Lift the scraper"
+    },
+    "success_criteria": {
+    "c1": "Firm grip of the handle without slippage",
+    "c2": "Correct angle and positioning of the tool for effective contact with the putty edge",
+    "c3": "Remove the putty without damaging the underlying surface",
+    "c4": "Putty is removed completely"
+
+}
+
+}

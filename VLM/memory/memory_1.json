@@ -1,0 +1,54 @@
+[
+  {
+    "agent_idx": 1,
+    "task_id": "4fae94e8",
+    "step": 1,
+    "step_name": "task_understanding",
+    "prompt_key": "step1_task_understanding",
+    "prompt": "You are a task understanding agent.\nIdentify the target object of putty removal based on the task image. Task: Putty removal\nOutput format: ObjectName, Position, Color",
+    "prompt_vars": {
+      "task": "Putty removal"
+    },
+    "output": "ObjectName: Putty  \nPosition: Center of black sheet  \nColor: White"
+  },
+  {
+    "agent_idx": 1,
+    "task_id": "4fae94e8",
+    "step": 2,
+    "step_name": "tool_identification",
+    "prompt_key": "step2_tool_identification",
+    "prompt": "List all visible tools on the tool board from the image.\nOutput format: Name",
+    "prompt_vars": {
+      "prev_output": "ObjectName: Putty  \nPosition: Center of image  \nColor: White"
+    },
+    "output": "Name: Drill  \nName: Marker  \nName: Scissors  \nName: Screwdrivers   \nName: Wrench  \nName: Paintbrush  \nName: Roller  \nName: Utility knives (multiple)  \nName: Scraper  \nName: Tape  \nName: Bottles (paint and liquid dispenser)"
+  },
+  {
+    "agent_idx": 1,
+    "task_id": "4fae94e8",
+    "step": 3,
+    "step_name": "tool_selection",
+    "prompt_key": "step3_tool_selection",
+    "prompt": "Given the task: Putty removal and the following tool list:\n{prev_output}\nSelect the best tool for putty removal.\nOutput format: ToolName, Position, Color",
+    "prompt_vars": {
+      "task": "Putty removal",
+      "tool_list": "{prev_output}",
+      "prev_output": "Name: Drill  \nName: Marker  \nName: Scissors  \nName: Screwdrivers   \nName: Wrench  \nName: Paintbrush  \nName: Roller  \nName: Utility knives (multiple)  \nName: Scraper  \nName: Tape  \nName: Bottles (paint and liquid dispenser)"
+    },
+    "output": "ToolName: Scraper  \nPosition:  Right side of the tool board  \nColor: Silver blade with black and blue handle"
+  },
+  {
+    "agent_idx": 1,
+    "task_id": "4fae94e8",
+    "step": 4,
+    "step_name": "task_planning",
+    "prompt_key": "step4_task_planning",
+    "prompt": "Given the task: Putty removal and chosen tool: {prev_output}, describe task steps and success criterions for a robot with a two-finger gripper.\nOutput format: Step1: <subject, action, object, success_criterion>; Step2: ...; Step3: ...",
+    "prompt_vars": {
+      "task": "Putty removal",
+      "tool": "{prev_output}",
+      "prev_output": "ToolName: Scraper  \nPosition: Right side of the tool board  \nColor: Silver blade with black and blue handle"
+    },
+    "output": "Step1: <Robot, grasp, handle of scraper, Firm grip of the handle without slippage>  \nStep2: <Scraper, align with, putty, Correct angle and positioning of the tool for effective contact with the putty edge>  \nStep3: <Robot, scrape off with constant force, putty, Remove the putty without damaging the underlying surface>  \nStep4: <Robot, lift, scraper, Putty is removed completely> "
+  }
+] 

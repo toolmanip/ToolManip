@@ -1,0 +1,15 @@
+[
+  {
+    "agent_idx": 3,
+    "task_id": "1115d810",
+    "prompt": "Plan motion and force-control primitives for a robot with a two-finger gripper to accomplish Putty removal,where the operation is defined by a sequence of steps, step1: Grasp the handle of scraper, step2: Align the scraper with the putty, step3: Scrape off the putty with constant force from left to right, step4: Lift the scraper. Two annotated images are provided, depicting the tool and the scene with keypoints. From the primitive library {primitiveLibrary}, select appropriate motion and force primitives as the action commands for each task step. Positional parameters must be chosen from the annotated keypoints, and force-control parameters must follow the specifications in the force-control library (1)Motion Primitives - **Move(S, E)**: free-space, unconstrained motion from start pose S to end pose E. - **Linear(S, E)**: precise **linear** trajectory for position-constrained actions from S to E. - **Rotate(S, C, theta)**: rotation about a fixed center **C**, starting from pose S, with rotation angle **theta** (deg). - **Grip(a)**: gripper state; a=1 (close), a=0 (open). (2)Force Control Primitives To ensure stable contact interactions and compliant force regulation during manipulation: - **Off**: disable force control (motion only). - **Const(Fc, Tc)**: maintain constant contact force **Fc** (N) and torque **Tc** (N·m). - **Thresh(Ft, Tt)**: threshold mode; if force/torque exceed **Ft/Tt**, stop or trigger the next action for safety, select appropriate motion and force primitives as the action commands for each task step. Positional parameters must be chosen from the annotated keypoints, and force-control parameters must follow the specifications in the force-control library.The required output format is: StepX: <Motion primitive>, <Force primitive>.",
+    "prompt_vars": {
+      "task": "Putty removal",
+        "step1": "Grasp the handle of scraper",
+        "step2": "Align the scraper with the putty",
+        "step3": "Scrape off the putty with constant force",
+        "step4": "Lift the scraper"
+    },
+    "output": "- Step1:Action-1. Move(current, H), Off  \n- Step1:Action-2. Grip(1), Off  \n- Step2:Action-1. Move(H, O), Off  \n- Step3:Action-1. Linear(O, Q), Const(5,0)  \n- Step4:Action-1. Linear(Q, z+5), Off" 
+  }
+]
